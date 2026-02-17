@@ -5,6 +5,7 @@ public class WaveController : MonoBehaviour
     public Wave currentWave;
     public Transform[] spawnPoints;
 
+
     private int enemySpawned = 0;
     private float nextSpawnTime = 0;
 

@@ -4,9 +4,10 @@ public class SpawnManager : MonoBehaviour
 {
     
     public GameObject[] animalPrefabs;
-   
+    public PlayerController playerController;
+
     private int animalIndex;
-    public float spawnRangeX = 15;
+    //public float spawnRangeX = 15;
 
     void Start()
     {
@@ -16,8 +17,7 @@ public class SpawnManager : MonoBehaviour
     void Spawn()
     {
         animalIndex = Random.Range(0, animalPrefabs.Length);
-        Vector3 spawnPos = new(
-            Random.Range(-spawnRangeX, spawnRangeX),
+        Vector3 spawnPos = new(Random.Range(playerController.minX, playerController.maxX),
             transform.position.y,
             transform.position.z
         );
