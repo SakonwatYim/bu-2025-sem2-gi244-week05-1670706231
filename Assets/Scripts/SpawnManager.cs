@@ -17,14 +17,7 @@ public class SpawnManager : MonoBehaviour
     void Spawn()
     {
         animalIndex = Random.Range(0, animalPrefabs.Length);
-        Vector3 spawnPos = new(Random.Range(playerController.minX, playerController.maxX),
-            transform.position.y,
-            transform.position.z
-        );
-        Instantiate(
-            animalPrefabs[animalIndex],
-            spawnPos,
-            animalPrefabs[animalIndex].transform.rotation
-        );
+        Vector3 spawnPos = new(Random.Range(playerController.minZ, playerController.maxZ),transform.position.y,transform.position.z);
+        Instantiate(animalPrefabs[animalIndex],spawnPos,animalPrefabs[animalIndex].transform.rotation);
     }
 }

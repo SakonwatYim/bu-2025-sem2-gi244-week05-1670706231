@@ -51,7 +51,6 @@ public class WaveController : MonoBehaviour
         Instantiate(
             currentWave.enemyPrefabs[enemyIndex],
             spawnPoints[spawnPointIndex].position,
-            currentWave.enemyPrefabs[enemyIndex].transform.rotation
-        );
+            currentWave.enemyPrefabs[enemyIndex].transform.rotation * Quaternion.Euler(0, 90f, 0));
     }
 }

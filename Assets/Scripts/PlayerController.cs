@@ -15,8 +15,8 @@ public class PlayerController : MonoBehaviour
     private InputAction moveAction;
 
     private InputAction shootAction;
-    public float minX;
-    public float maxX;
+    public float minZ;
+    public float maxZ;
 
     public float fireDelay = 0.2f; 
     private float nextFireTime = 0f;
@@ -37,18 +37,17 @@ public class PlayerController : MonoBehaviour
         //// ขอบซ้ายและขอบขวาของกล้องในโลก
         //Vector3 leftEdge = Camera.main.ViewportToWorldPoint(new Vector3(0, 0, zDistance));
         //Vector3 rightEdge = Camera.main.ViewportToWorldPoint(new Vector3(1, 0, zDistance));
-        float halfWidth = Camera.main.orthographicSize * Camera.main.aspect;
+        float halfWidth = Camera.main.orthographicSize ;
 
-        minX = Camera.main.transform.position.x - halfWidth;
-        maxX = Camera.main.transform.position.x + halfWidth;
+        minZ = Camera.main.transform.position.x - halfWidth;
+        maxZ = Camera.main.transform.position.x + halfWidth;
 
-        
     }
 
     // Update is called once per frame
     void Update()
     {
-        horizontalInput = moveAction.ReadValue<Vector2>().x;
+        horizontalInput = moveAction.ReadValue<Vector2>().y;
         transform.Translate(horizontalInput * speed * Time.deltaTime * Vector3.right);
 
         //if (transform.position.x < -xRange)
@@ -60,12 +59,12 @@ public class PlayerController : MonoBehaviour
         //    transform.position = new Vector3(xRange, transform.position.y, transform.position.z);
         //}
         Vector3 pos = transform.position;
-        pos.x = Mathf.Clamp(pos.x, minX, maxX);
+        pos.z = Mathf.Clamp(pos.z, minZ, maxZ);
         transform.position = pos;
         if (shootAction.IsPressed() && Time.time >= nextFireTime)
         {
             //Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);
-            Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);
+            Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation * Quaternion.Euler(0,90,0));
             nextFireTime = Time.time + fireDelay;
         }
         
@@ -73,6 +72,6 @@ public class PlayerController : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawLine(new Vector3(minX, transform.position.y, transform.position.z), new Vector3(maxX, transform.position.y, transform.position.z));
+        Gizmos.DrawLine(new Vector3(transform.position.x, transform.position.y, minZ), new Vector3(transform.position.x, transform.position.y, maxZ));
     }
 }
