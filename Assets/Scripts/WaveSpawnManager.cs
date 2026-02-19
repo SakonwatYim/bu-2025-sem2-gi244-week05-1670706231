@@ -13,20 +13,25 @@ public class WaveSpawnManager : MonoBehaviour
     void Start()
     {
         waveController.ChangeWave(waveConfigs[0]);
+        waveEndTime = Time.time + waveConfigs[currentWaveIndex].waveInterval;
     }
 
     void Update()
     {
-        if(waveController.IsCompleted())
+        if (currentWaveIndex >= waveConfigs.Length)
+            return; 
+        if(Time.time >= waveEndTime && waveController.IsCompleted())
         {
             currentWaveIndex++;
-            if (currentWaveIndex < waveConfigs.Length)
+            if (currentWaveIndex >= waveConfigs.Length)
             {
-                waveController.ChangeWave(waveConfigs[currentWaveIndex]);
+                Debug.Log("All done"); 
             }
             else
             {
-                Debug.Log("All done");
+                waveController.ChangeWave(waveConfigs[currentWaveIndex]);
+                waveEndTime = Time.time + waveConfigs[currentWaveIndex].waveInterval;
+                Debug.Log($"Wave {currentWaveIndex + 1} started!");
             }
         }
     }
